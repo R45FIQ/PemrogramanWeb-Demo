@@ -34,6 +34,7 @@ class Media extends Model
         'author',
         'studio',
         'country',
+        'cover_path',
     ];
 
     /**

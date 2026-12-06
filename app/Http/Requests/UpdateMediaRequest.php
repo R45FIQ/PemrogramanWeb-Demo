@@ -49,6 +49,7 @@ class UpdateMediaRequest extends FormRequest
             'author' => ['nullable', 'string', 'max:255'],
             'studio' => ['nullable', 'string', 'max:255'],
             'country' => ['nullable', 'string', 'max:255'],
+            'cover' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 
@@ -67,6 +68,9 @@ class UpdateMediaRequest extends FormRequest
             'type.in' => 'Jenis media harus salah satu dari: Anime, Manga, atau Drama.',
             'release_year.integer' => 'Tahun rilis harus berupa angka tahun yang valid.',
             'rating.numeric' => 'Rating harus berupa angka desimal antara 0 hingga 10.',
+            'cover.image' => 'File cover harus berupa gambar.',
+            'cover.mimes' => 'Format gambar cover harus berupa jpg, jpeg, png, atau webp.',
+            'cover.max' => 'Ukuran file cover maksimal 10 MB (10240 KB).',
         ];
     }
 }

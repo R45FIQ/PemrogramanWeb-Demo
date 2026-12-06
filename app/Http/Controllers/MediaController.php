@@ -9,6 +9,7 @@ use App\Models\Media;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Storage;
 
 class MediaController extends Controller
 {
@@ -42,11 +43,17 @@ class MediaController extends Controller
     }
 
     /**
-     * Menambahkan media baru ke dalam database.
+     * Menambahkan media baru ke dalam database (beserta upload cover opsional).
      */
     public function store(StoreMediaRequest $request): JsonResponse
     {
         $validated = $request->validated();
+        unset($validated['cover']);
+
+        if ($request->hasFile('cover')) {
+            $validated['cover_path'] = $request->file('cover')->store('media/covers', 'public');
+        }
+
         $media = Media::create($validated);
 
         return (new MediaResource($media))
@@ -66,12 +73,27 @@ class MediaController extends Controller
     }
 
     /**
-     * Memperbarui data media berdasarkan ID (mendukung PUT dan partial PATCH).
+     * Memperbarui data media berdasarkan ID (mendukung PUT dan partial PATCH beserta penggantian cover).
      */
     public function update(UpdateMediaRequest $request, Media $media): JsonResponse
     {
         $validated = $request->validated();
+        unset($validated['cover']);
+
+        $oldCoverPath = $media->cover_path;
+        $newCoverPath = null;
+
+        if ($request->hasFile('cover')) {
+            $newCoverPath = $request->file('cover')->store('media/covers', 'public');
+            $validated['cover_path'] = $newCoverPath;
+        }
+
         $media->update($validated);
+
+        // Hapus file cover lama hanya setelah file baru berhasil disimpan dan database diperbarui
+        if ($newCoverPath && $oldCoverPath && Storage::disk('public')->exists($oldCoverPath)) {
+            Storage::disk('public')->delete($oldCoverPath);
+        }
 
         return (new MediaResource($media->fresh()))
             ->response()
@@ -79,13 +101,19 @@ class MediaController extends Controller
     }
 
     /**
-     * Menghapus media dari database dan membersihkan relasi pivot terkait.
+     * Menghapus media dari database, membersihkan relasi pivot, dan menghapus file cover terkait.
      */
     public function destroy(Media $media): JsonResponse
     {
+        $coverPath = $media->cover_path;
+
         // Bersihkan relasi pivot terlebih dahulu sebelum menghapus media
         $media->users()->detach();
         $media->delete();
+
+        if ($coverPath && Storage::disk('public')->exists($coverPath)) {
+            Storage::disk('public')->delete($coverPath);
+        }
 
         return response()->json([
             'message' => 'Media berhasil dihapus dari sistem.',

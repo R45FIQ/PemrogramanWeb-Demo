@@ -107,5 +107,8 @@ class DatabaseSeeder extends Seeder
 
         // 3. Seed Koleksi Awal Milik Citra Maharani (Sesuai Simulasi Modul 3)
         $user1->media()->attach([$aot->id, $onepiece->id]);
+
+        // 4. Seed Akun Creator untuk Creator Studio (Modul 5)
+        $this->call(CreatorSeeder::class);
     }
 }
