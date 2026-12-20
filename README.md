@@ -1,79 +1,126 @@
-# FlipPlay - RESTful API Platform (Laravel 12)
-> **Praktikum Pemrograman Web - Modul 4**  
-> **Laboratorium Informatika - Universitas Muhammadiyah Malang (UMM)**
+# FlipPlay - Aplikasi Katalog Anime, Manga, dan Drama (Modul 6)
 
----
+Praktikum Pemrograman Web Modul 6, Laboratorium Informatika, Universitas Muhammadiyah Malang (UMM).
 
-## 📌 1. Deskripsi Project
+## 1. Deskripsi Project
 
-**FlipPlay** adalah platform hiburan digital all-in-one untuk katalog **Anime, Manga, dan Drama**. 
+FlipPlay adalah aplikasi katalog hiburan digital untuk konten Anime, Manga, dan Drama. Project ini melanjutkan backend REST API Laravel 12 dari Modul 4 dan 5 (CRUD, relasi Many-to-Many koleksi pengguna, autentikasi JWT, role authorization, Creator Studio, upload file, dan CORS), lalu menghubungkannya dengan frontend HTML5, CSS, dan Vanilla JavaScript melalui Fetch API dan FormData.
 
-Pada **Modul 3**, FlipPlay dikembangkan sebagai simulasi backend berbasis terminal menggunakan prinsip Pemrograman Berorientasi Objek (OOP) murni PHP (Class, Inheritance, Encapsulation, Polymorphism).
+## 2. Fitur Aplikasi
 
-Pada **Modul 4**, FlipPlay berevolusi menjadi arsitektur backend modern berbasis **RESTful API** menggunakan **Laravel 12**, basis data relasional **MySQL**, **Eloquent ORM**, **Many-to-Many Relationship**, **Form Request Validation**, dan **API Resource**.
+- Katalog publik dengan data langsung dari database melalui `GET /api/media` (tanpa dummy data).
+- Pencarian berdasarkan judul (`?search=`), filter jenis media (`Anime`, `Manga`, `Drama`), pagination dari `meta` Laravel, dan modal detail media (`GET /api/media/{id}`).
+- Autentikasi JWT di frontend: registrasi akun (`role: user`), login dengan penyimpanan `token` dan `userRole` di `localStorage`, pengecekan profil (`/api/auth/me`), serta logout dengan `try...finally` ke `/api/auth/logout`.
+- Koleksi pengguna (`Koleksi Saya`): simpan dan hapus media dari watchlist via `/api/users/{user}/collection` untuk pengguna yang sudah login.
+- Tampilan berbasis role: menu Creator Studio disembunyikan dari pengunjung dan role `user`, hanya muncul untuk role `creator`.
+- Route guard pada `creator-studio.html`: pengunjung tanpa token maupun akun `user` diarahkan ke `login.html` disertai pesan alasan pengalihan.
+- Creator Studio: tambah konten baru, edit konten (mendukung upload ulang cover via `POST` + `_method=PATCH`), upload gambar cover menggunakan `FormData`, pratinjau gambar, dan hapus konten dengan modal konfirmasi.
+- Loading state, tombol submit nonaktif selama request, penanganan error `401` (auto redirect ke login dengan pesan sesi berakhir), `403` (akses ditolak tanpa crash), `404`, `422` (tampil per field), `500`, dan kegagalan koneksi.
 
----
+## 3. Teknologi yang Digunakan
 
-## 🏛️ 2. Arsitektur & Relasi Database
+Backend:
+- Laravel 12 (PHP >= 8.2)
+- MySQL (development lokal)
+- `php-open-source-saver/jwt-auth` (JWT Authentication)
+- Laravel Storage (`public` disk)
 
-### A. Tabel `users`
-Menyimpan data akun pengguna platform FlipPlay.
-- `id` (BIGINT, Primary Key, Auto Increment)
-- `name` (VARCHAR 255)
-- `email` (VARCHAR 255, Unique)
-- `password` (VARCHAR 255)
-- `timestamps` (`created_at`, `updated_at`)
+Frontend:
+- HTML5 dan CSS3 (Dark cinema-editorial palette yang melanjutkan identitas Modul 2)
+- Vanilla JavaScript (ES Modules, Fetch API, FormData, LocalStorage, async/await)
+- Vite 6 sebagai bundler dan dev server multi-halaman (tanpa framework UI tambahan)
 
-### B. Tabel `media`
-Menyimpan katalog media hiburan dengan mempertahankan seluruh entitas dari Modul 3 (Anime, Manga, Drama).
-- `id` (BIGINT, Primary Key, Auto Increment)
-- `title` (VARCHAR 255, Unique)
-- `type` (VARCHAR 50 — `Anime`, `Manga`, `Drama`)
-- `genre` (VARCHAR 255)
-- `rating` (DECIMAL 3,1, Default 0.0)
-- `release_year` (INT, Nullable)
-- `description` (TEXT, Nullable)
-- `episodes` (INT, Nullable — Atribut spesifik Anime/Drama)
-- `chapters` (INT, Nullable — Atribut spesifik Manga)
-- `author` (VARCHAR 255, Nullable — Mangaka)
-- `studio` (VARCHAR 255, Nullable — Studio Animasi)
-- `country` (VARCHAR 255, Nullable — Negara Asal Drama)
-- `timestamps` (`created_at`, `updated_at`)
+Pengujian dan dokumentasi:
+- PHPUnit (Laravel Feature Tests)
+- Postman Collection v2.1
 
-### C. Pivot Table `media_user`
-Menghubungkan pengguna dengan media yang disimpan ke dalam koleksi pribadinya (**Many-to-Many Relationship**).
-- `id` (BIGINT, Primary Key, Auto Increment)
-- `user_id` (BIGINT, Foreign Key ke `users.id`, `onDelete('cascade')`)
-- `media_id` (BIGINT, Foreign Key ke `media.id`, `onDelete('cascade')`)
-- `timestamps` (`created_at`, `updated_at`)
-- **Constraint**: `UNIQUE(user_id, media_id)` untuk menjamin satu media tidak terduplikasi pada koleksi pengguna yang sama.
+## 4. Struktur Folder
 
----
-
-## ⚙️ 3. Prasyarat Sistem
-
-- **PHP**: Versi `>= 8.2` (dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`)
-- **Composer**: Versi 2.x
-- **MySQL Database Server**: Port 3306 (Laragon / XAMPP)
-- **Postman**: Untuk pengujian endpoint API
-
----
-
-## 🚀 4. Panduan Instalasi & Menjalankan Project
-
-### Langkah 1: Clone / Siapkan Project
-Buka terminal pada direktori project:
-```bash
-cd "c:/Users/Lenovo/Pemrograman Web/Modul 4/Demo"
+```text
+Demo/
+  app/
+    Http/Controllers/        # AuthController, MediaController, UserCollectionController
+    Http/Middleware/         # CheckRole (role:creator)
+    Http/Requests/           # LoginRequest, RegisterRequest, StoreMediaRequest, UpdateMediaRequest
+    Http/Resources/          # MediaResource, UserResource
+    Models/                  # User, Media
+  config/
+    auth.php                 # Guard api (driver jwt)
+    cors.php                 # Konfigurasi CORS berbasis CORS_ALLOWED_ORIGINS
+    filesystems.php          # Disk public -> storage/app/public
+  database/
+    migrations/
+    seeders/                 # DatabaseSeeder, CreatorSeeder
+  frontend/
+    index.html               # Halaman katalog utama FlipPlay
+    login.html               # Halaman login JWT
+    register.html            # Halaman registrasi akun user
+    creator-studio.html      # Halaman Creator Studio (khusus creator)
+    css/styles.css           # Stylesheet terpusat responsif
+    js/
+      config.js              # Base URL terpusat (VITE_API_BASE_URL) & key storage
+      api.js                 # Pembungkus apiFetch() dan handleExpiredSession()
+      auth.js                # Fungsi auth, localStorage sesi, dan route guard
+      ui.js                  # Helper DOM aman (anti-XSS), banner, error field, modal
+      navigation.js          # Header, menu role-based, dan mobile drawer
+      home.js                # Logika katalog, filter, pagination, detail, koleksi
+      register.js            # Logika form registrasi
+      login.js               # Logika form login & tampilan pesan pengalihan
+      creator-studio.js      # Logika CRUD Creator Studio & upload FormData
+    .env.example
+    package.json
+    vite.config.js
+    vercel.json
+  routes/api.php
+  tests/Feature/             # FlipPlayApiTest, Modul5FeatureTest
+  API.md                     # Dokumentasi lengkap endpoint API
+  FlipPlay_API.postman_collection.json
+  README.md
+  .env.example
 ```
 
-### Langkah 2: Konfigurasi Environment `.env`
-Salin template konfigurasi dan sesuaikan pengaturan koneksi MySQL:
+Catatan: source code OOP Modul 3 (`src/`, `index.php`) tetap dipertahankan dan tidak diubah.
+
+## 5. Prasyarat Instalasi
+
+- PHP `>= 8.2` dengan ekstensi `pdo_mysql`, `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`, `gd`
+- Composer 2.x
+- Node.js `>= 18` dan npm
+- MySQL Server (misalnya Laragon atau XAMPP) pada port `3306`
+- Postman (untuk pengujian endpoint secara manual)
+
+## 6. Instalasi Backend
+
+```bash
+composer install
+```
+
+## 7. Konfigurasi Database
+
+Buat database MySQL lokal sebelum menjalankan migrasi:
+
+```sql
+CREATE DATABASE IF NOT EXISTS flipplay_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+## 8. Konfigurasi Environment
+
+### Backend (`.env`)
+
+Salin `.env.example` menjadi `.env`, lalu sesuaikan koneksi database dan CORS:
+
 ```bash
 cp .env.example .env
+php artisan key:generate
+php artisan jwt:secret
 ```
-Pastikan pengaturan koneksi database di `.env` sesuai dengan server MySQL lokal:
+
+Pengaturan penting di `.env` backend:
+
 ```env
+APP_URL=http://127.0.0.1:8000
+CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173,http://localhost:5500,http://127.0.0.1:5500
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
@@ -82,118 +129,116 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-### Langkah 3: Buat Database MySQL
-Buat database baru di MySQL (via HeidiSQL, phpMyAdmin, atau MySQL CLI):
-```sql
-CREATE DATABASE IF NOT EXISTS flipplay_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
+### Frontend (`frontend/.env`)
 
-### Langkah 4: Generate Application Key
+Salin `frontend/.env.example` menjadi `frontend/.env`:
+
 ```bash
-php artisan key:generate
+cp frontend/.env.example frontend/.env
 ```
 
-### Langkah 5: Jalankan Migration & Database Seeder
-Jalankan migrasi seluruh tabel sekaligus menyisipkan data awal (termasuk data katalog dan akun dari Modul 3):
+Isi `frontend/.env`:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000/api
+```
+
+Pastikan file `.env` dan `frontend/.env` tidak ikut ter-commit ke repository (keduanya sudah terdaftar di `.gitignore`).
+
+## 9. Migration dan Seeder
+
+Jalankan migrasi dan seeder pada database baru:
+
 ```bash
-php artisan migrate:fresh --seed
+php artisan migrate --seed
 ```
 
-### Langkah 6: Jalankan Server Development Laravel
+Perintah tersebut akan membuat tabel `users`, `media`, `media_user`, beserta data awal katalog media, akun user, dan akun creator melalui `CreatorSeeder`.
+
+## 10. Storage Link
+
+Agar gambar cover yang diunggah ke `storage/app/public/media/covers` dapat diakses melalui `cover_url` dari API, jalankan:
+
 ```bash
-php artisan serve
+php artisan storage:link
 ```
-Aplikasi backend API akan berjalan pada: `http://127.0.0.1:8000`.
 
----
+Pada Windows, jika `public/storage` pernah tersalin sebagai folder biasa yang kosong, hapus folder kosong tersebut terlebih dahulu lalu jalankan ulang `php artisan storage:link`.
 
-## 📚 5. Menjalankan Kode Modul 3 (Legacy OOP)
-Source code Modul 3 tetap dipertahankan secara utuh pada folder `src/` dan file `index.php`. Anda dapat menjalankan simulasi OOP Modul 3 kapan saja melalui terminal:
+## 11. Menjalankan Backend
+
 ```bash
-php index.php
+php artisan serve --host=127.0.0.1 --port=8000
 ```
 
----
+Backend berjalan di `http://127.0.0.1:8000` dengan base URL API `http://127.0.0.1:8000/api`.
 
-## 📡 6. Dokumentasi Lengkap Endpoint REST API
+## 12. Menjalankan Frontend
 
-Base URL: `http://127.0.0.1:8000/api`
+Buka terminal baru:
 
-### A. Media CRUD API (`/api/media`)
-
-| Method | Endpoint | Deskripsi | Status Code |
-| :--- | :--- | :--- | :--- |
-| **GET** | `/api/media` | Menampilkan seluruh media dengan pagination & filter | `200 OK` |
-| **GET** | `/api/media?search={keyword}` | Mencari media berdasarkan judul | `200 OK` |
-| **GET** | `/api/media?type={Anime\|Manga\|Drama}` | Filter media berdasarkan jenis media | `200 OK` |
-| **GET** | `/api/media/{id}` | Menampilkan detail 1 media beserta pengguna yang mengoleksinya | `200 OK` / `404 Not Found` |
-| **POST** | `/api/media` | Menambahkan data media baru | `201 Created` / `422 Unprocessable` |
-| **PATCH** | `/api/media/{id}` | Memperbarui sebagian data media (Partial Update) | `200 OK` / `422 Unprocessable` |
-| **DELETE**| `/api/media/{id}` | Menghapus media dari katalog dan membersihkan relasi pivot | `200 OK` / `404 Not Found` |
-
-#### Contoh Request Body POST `/api/media`:
-```json
-{
-    "title": "Solo Leveling",
-    "type": "Anime",
-    "genre": "Action Fantasy",
-    "rating": 8.5,
-    "release_year": 2024,
-    "description": "Sung Jin-woo bangkit menjadi hunter terkuat di dunia.",
-    "episodes": 12,
-    "studio": "A-1 Pictures"
-}
-```
-
----
-
-### B. User Collection Custom Actions (`/api/users/{user}/collection`)
-
-| Method | Endpoint | Deskripsi | Status Code |
-| :--- | :--- | :--- | :--- |
-| **GET** | `/api/users/{user}/collection` | Menampilkan seluruh media di koleksi pengguna | `200 OK` |
-| **POST** | `/api/users/{user}/collection/{media}` | Menambahkan media ke koleksi pengguna (**attach**) | `201 Created` / `409 Conflict` |
-| **DELETE** | `/api/users/{user}/collection/{media}` | Menghapus media dari koleksi pengguna (**detach**) | `200 OK` / `404 Not Found` |
-
----
-
-## 🧪 7. Panduan Pengujian Postman
-
-File koleksi Postman lengkap telah disediakan di root project:  
-📁 `FlipPlay_API.postman_collection.json`
-
-### Cara Import ke Postman:
-1. Buka aplikasi **Postman**.
-2. Klik tombol **Import** di pojok kiri atas.
-3. Pilih atau drag-and-drop file `FlipPlay_API.postman_collection.json`.
-4. Variabel `{{base_url}}` secara otomatis diset ke `http://127.0.0.1:8000`.
-
-### Skenario Pengujian yang Tersedia:
-1. **Media CRUD**:
-   - `GET` Seluruh Media (Pagination) `[200 OK]`
-   - `GET` Detail Media (Eager Loading Users) `[200 OK]`
-   - `POST` Tambah Media Baru (Happy Path) `[201 Created]`
-   - `POST` Media - Judul Kosong (Validation Failure) `[422 Unprocessable Entity]`
-   - `POST` Media - Judul Duplikat `[422 Unprocessable Entity]`
-   - `PATCH` Update Media (Partial Update) `[200 OK]`
-   - `PATCH` Update Media - Judul Duplikat Media Lain `[422 Unprocessable Entity]`
-   - `DELETE` Hapus Media `[200 OK]`
-   - `GET` Media ID Tidak Ditemukan `[404 Not Found]`
-   - `GET` Media dengan Pencarian `?search=Titan` `[200 OK]`
-2. **User Collection**:
-   - `POST` Tambah Media ke Koleksi (Attach) `[201 Created]`
-   - `POST` Tambah Media Sama ke Koleksi (Duplicate / Conflict) `[409 Conflict]`
-   - `GET` Koleksi Pengguna `[200 OK]`
-   - `DELETE` Hapus Media dari Koleksi (Detach) `[200 OK]`
-   - `DELETE` Hapus Media yang Belum Ada di Koleksi `[404 Not Found]`
-   - `POST/DELETE` Akses User/Media ID Salah `[404 Not Found]`
-
----
-
-## 🧪 8. Pengujian Otomatis (Automated Testing)
-
-Project ini dilengkapi dengan test suite lengkap berbasis PHPUnit / Laravel Testing yang menguji seluruh 16 skenario fungsionalitas dan validasi:
 ```bash
-php artisan test
+cd frontend
+npm install
+npm run dev
 ```
-**Hasil Verifikasi**: `18 passed (97 assertions)`.
+
+Frontend berjalan di `http://localhost:5173` (atau port lain yang ditampilkan Vite). Untuk membuild hasil statis:
+
+```bash
+npm run build
+```
+
+Alternatif tanpa bundler: `frontend/js/config.js` memiliki fallback ke `http://127.0.0.1:8000/api`, sehingga file HTML di dalam `frontend/` juga dapat dilayani oleh Live Server (`http://127.0.0.1:5500`).
+
+## 13. Akun Demo Development
+
+Akun berasal dari `DatabaseSeeder` dan `CreatorSeeder` (khusus environment development lokal):
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| User | `citra@student.umm.ac.id` | `password123` |
+| User | `budi@student.umm.ac.id` | `password123` |
+| Creator | `creator@flipplay.id` | `password123` |
+
+## 14. Penjelasan Role
+
+- **Guest (belum login):** dapat melihat katalog publik (`GET /api/media`), membuka detail media, mencari/filter media, mendaftar akun baru, dan login. Tidak melihat menu Creator Studio.
+- **User (`role: user`):** selain akses Guest, dapat mengelola koleksi pribadi (`Koleksi Saya`). Tidak melihat menu Creator Studio, dialihkan ke `login.html` bila membuka `creator-studio.html` langsung, dan ditolak dengan `403 Forbidden` oleh middleware backend jika mencoba endpoint Creator Studio.
+- **Creator (`role: creator`):** selain akses User, dapat melihat menu Creator Studio, mengakses `creator-studio.html`, menambahkan konten baru, mengunggah/mengganti cover melalui `FormData`, mengedit konten, dan menghapus konten.
+
+## 15. Cara Melakukan Pengujian
+
+### Automated Backend Test (PHPUnit)
+
+Jalankan test suite menggunakan SQLite in-memory agar database MySQL lokal tidak terpengaruh:
+
+```powershell
+$env:DB_CONNECTION="sqlite"; $env:DB_DATABASE=":memory:"; php artisan test
+```
+
+### Pengujian Frontend & Alur Demo
+
+1. Buka `register.html`, daftarkan akun baru (cek validasi `422` saat dikosongkan), lalu diarahkan ke `login.html`.
+2. Login dengan akun user di `login.html`; pastikan `token` dan `userRole` tersimpan di `localStorage` melalui DevTools.
+3. Pada `index.html`, pastikan katalog tampil dari API dan menu `Creator Studio` tidak terlihat.
+4. Buka `creator-studio.html` langsung melalui address bar saat masih login sebagai user; pastikan dialihkan ke `login.html` dengan pesan alasan pengalihan.
+5. Login menggunakan akun creator (`creator@flipplay.id` / `password123`); pastikan menu `Creator Studio` muncul.
+6. Buka Creator Studio, kirim form kosong untuk memastikan error `422` tampil per field.
+7. Isi data valid dan pilih file gambar (JPG/PNG/WEBP, maks 10 MB), lalu kirim; pastikan konten baru langsung tampil di daftar studio dan di `index.html` dengan gambar cover dari `cover_url`.
+8. Coba edit konten (dengan atau tanpa cover baru) dan hapus konten melalui modal konfirmasi.
+9. Hapus `token` dari `localStorage` via DevTools, lalu coba aksi protected (misalnya membuka `Koleksi Saya` atau menyimpan perubahan di Creator Studio); pastikan diarahkan ke `login.html` dengan pesan sesi berakhir.
+10. Login kembali lalu klik `Logout`; pastikan `token` dan `userRole` terhapus dari `localStorage`.
+
+### Pengujian Postman
+
+Import `FlipPlay_API.postman_collection.json` ke Postman. Collection sudah dilengkapi variabel `base_url`, `user_token`, dan `creator_token` tanpa token aktif tersimpan.
+
+## 16. Dokumentasi Endpoint API
+
+Lihat daftar lengkap endpoint (Method, Endpoint, Auth, Role, Deskripsi, struktur JSON, dan aturan validasi) di [API.md](API.md).
+
+## Kesiapan Deployment (Railway & Vercel)
+
+- **Backend (Railway):** siapkan environment variable `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` baru, `JWT_SECRET` baru, kredensial database production, `APP_URL`, dan `CORS_ALLOWED_ORIGINS` berisi domain Vercel. Jalankan `php artisan migrate --force` dan `php artisan storage:link`.
+- **Frontend (Vercel):** arahkan root directory ke `frontend`, build command `npm run build`, output directory `dist`, dan atur environment variable `VITE_API_BASE_URL` ke URL backend Railway (misalnya `https://<domain-railway>/api`). File konfigurasi `frontend/vercel.json` sudah tersedia.

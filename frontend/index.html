@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipPlay - Katalog Anime, Manga, dan Drama</title>
+    <meta name="description" content="Telusuri katalog anime, manga, dan drama FlipPlay langsung dari REST API Laravel.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <header class="site-header">
+        <div class="container">
+            <nav class="nav-bar" aria-label="Navigasi utama">
+                <a href="index.html" class="brand-link" aria-label="Beranda FlipPlay">
+                    <span class="brand-mark" aria-hidden="true">FP</span>
+                    <span>Flip<span class="brand-accent">Play</span></span>
+                </a>
+
+                <div class="nav-desktop">
+                    <ul class="nav-links">
+                        <li><a href="index.html" class="nav-link" aria-current="page">Katalog</a></li>
+                        <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link">Creator Studio</a></li>
+                    </ul>
+                    <div id="nav-auth-desktop" class="nav-auth"></div>
+                </div>
+
+                <button
+                    type="button"
+                    id="menu-toggle"
+                    class="menu-toggle"
+                    aria-controls="mobile-drawer"
+                    aria-expanded="false"
+                    aria-label="Buka menu navigasi"
+                >
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </nav>
+
+            <div id="mobile-drawer" class="mobile-drawer">
+                <ul class="mobile-nav-list">
+                    <li><a href="index.html" class="nav-link" aria-current="page">Katalog</a></li>
+                    <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link">Creator Studio</a></li>
+                </ul>
+                <div id="nav-auth-mobile" class="mobile-auth"></div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="site-main">
+        <div class="container">
+            <section class="page-intro" aria-labelledby="catalog-heading">
+                <div>
+                    <h1 id="catalog-heading" class="page-title">Katalog Media FlipPlay</h1>
+                    <p class="page-subtitle">
+                        Daftar anime, manga, dan drama yang dimuat langsung dari database backend FlipPlay melalui REST API.
+                    </p>
+                </div>
+                <div id="catalog-count" class="catalog-meta-count" aria-live="polite">Memuat katalog...</div>
+            </section>
+
+            <div id="home-banner" class="banner" hidden></div>
+
+            <section class="toolbar" aria-label="Pencarian dan filter katalog">
+                <form id="search-form" class="search-row" role="search">
+                    <div class="search-field">
+                        <label for="search-input" class="sr-only">Cari judul media</label>
+                        <input
+                            type="search"
+                            id="search-input"
+                            name="search"
+                            class="form-input"
+                            placeholder="Cari berdasarkan judul (contoh: Titan, One Piece, Frieren)"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <button type="submit" id="search-submit" class="btn btn-primary">Cari</button>
+                    <button type="button" id="search-clear" class="btn btn-secondary" hidden>Reset</button>
+                </form>
+
+                <div class="filter-tabs" role="group" aria-label="Filter jenis media">
+                    <button type="button" class="filter-tab is-active" data-type="" aria-pressed="true">Semua</button>
+                    <button type="button" class="filter-tab" data-type="Anime" aria-pressed="false">Anime</button>
+                    <button type="button" class="filter-tab" data-type="Manga" aria-pressed="false">Manga</button>
+                    <button type="button" class="filter-tab" data-type="Drama" aria-pressed="false">Drama</button>
+                    <button type="button" id="tab-collection" class="filter-tab" data-type="__collection__" aria-pressed="false" hidden>Koleksi Saya</button>
+                </div>
+            </section>
+
+            <section aria-label="Daftar media FlipPlay">
+                <div id="catalog-loading" class="state-panel" role="status">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p class="state-title">Memuat katalog media</p>
+                    <p class="state-desc">Mengambil data terbaru dari server FlipPlay.</p>
+                </div>
+
+                <div id="catalog-error" class="state-panel state-panel-error" role="alert" hidden>
+                    <h2 class="state-title">Gagal memuat katalog</h2>
+                    <p id="catalog-error-message" class="state-desc">Terjadi gangguan saat menghubungi backend API.</p>
+                    <button type="button" id="catalog-retry-btn" class="btn btn-secondary">Coba Lagi</button>
+                </div>
+
+                <div id="catalog-empty" class="state-panel" hidden>
+                    <h2 id="catalog-empty-title" class="state-title">Belum ada media ditemukan</h2>
+                    <p id="catalog-empty-desc" class="state-desc">Ubah kata kunci pencarian atau pilih jenis media lain.</p>
+                    <button type="button" id="catalog-reset-btn" class="btn btn-secondary">Tampilkan Semua Media</button>
+                </div>
+
+                <div id="media-grid" class="media-grid" aria-live="polite" hidden></div>
+
+                <nav id="pagination" class="pagination" aria-label="Navigasi halaman katalog" hidden></nav>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal detail media -->
+    <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" hidden>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 id="detail-modal-title" class="modal-title">Detail Media</h2>
+                <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup detail media">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="detail-banner" class="banner" hidden></div>
+                <div id="detail-loading" class="state-panel" role="status" hidden>
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p class="state-desc">Memuat detail media...</p>
+                </div>
+                <div id="detail-content" hidden></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="detail-collection-btn" class="btn btn-primary" hidden>Simpan ke Koleksi</button>
+                <button type="button" class="btn btn-secondary" data-modal-close>Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span><strong class="footer-brand">FlipPlay</strong> Katalog Anime, Manga, dan Drama</span>
+            <span>Praktikum Pemrograman Web Modul 6, Universitas Muhammadiyah Malang</span>
+        </div>
+    </footer>
+
+    <script type="module" src="js/home.js"></script>
+</body>
+</html>
