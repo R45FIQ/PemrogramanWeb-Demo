@@ -2,18 +2,18 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Masuk - FlipPlay</title>
     <meta name="description" content="Masuk ke akun FlipPlay menggunakan email dan password untuk mengakses fitur koleksi atau Creator Studio.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-    <header class="site-header">
+    <header id="site-header" class="site-header">
         <div class="container">
             <nav class="nav-bar" aria-label="Navigasi utama">
                 <a href="index.html" class="brand-link" aria-label="Beranda FlipPlay">
@@ -23,93 +23,240 @@
 
                 <div class="nav-desktop">
                     <ul class="nav-links">
-                        <li><a href="index.html" class="nav-link">Katalog</a></li>
-                        <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link">Creator Studio</a></li>
+                        <li><a href="index.html#home" class="nav-link">Beranda</a></li>
+                        <li><a href="index.html#katalog" class="nav-link">Katalog</a></li>
+                        <li><a href="index.html#format" class="nav-link">Format</a></li>
+                        <li><a href="index.html#bantuan" class="nav-link">Bantuan</a></li>
+                        <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link nav-link-creator">Creator Studio</a></li>
                     </ul>
-                    <div id="nav-auth-desktop" class="nav-auth"></div>
+
+                    <div class="nav-right">
+                        <a href="index.html#katalog" class="nav-search-shortcut" title="Cari judul media">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="M21 21l-4.35-4.35"></path>
+                            </svg>
+                            <span>Cari Judul</span>
+                        </a>
+                        <a href="index.html#koleksi" id="nav-watchlist-btn" class="nav-watchlist-btn" hidden>
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                            </svg>
+                            <span>Koleksi</span>
+                        </a>
+                        <div id="nav-auth-desktop" class="nav-auth"></div>
+                    </div>
                 </div>
 
-                <button
-                    type="button"
-                    id="menu-toggle"
-                    class="menu-toggle"
-                    aria-controls="mobile-drawer"
-                    aria-expanded="false"
-                    aria-label="Buka menu navigasi"
-                >
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <path d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
+                <div class="nav-mobile-actions">
+                    <button
+                        type="button"
+                        id="menu-toggle"
+                        class="menu-toggle"
+                        aria-controls="mobile-drawer"
+                        aria-expanded="false"
+                        aria-label="Buka menu navigasi"
+                    >
+                        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <span class="menu-toggle-label">Menu</span>
+                    </button>
+                </div>
             </nav>
 
             <div id="mobile-drawer" class="mobile-drawer">
+                <p class="mobile-drawer-label">Navigasi</p>
                 <ul class="mobile-nav-list">
-                    <li><a href="index.html" class="nav-link">Katalog</a></li>
-                    <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link">Creator Studio</a></li>
+                    <li><a href="index.html#home" class="nav-link">Beranda</a></li>
+                    <li><a href="index.html#pilihan" class="nav-link">Pilihan Teratas</a></li>
+                    <li><a href="index.html#katalog" class="nav-link">Katalog Media</a></li>
+                    <li><a href="index.html#format" class="nav-link">Format Hiburan</a></li>
+                    <li><a href="index.html#bantuan" class="nav-link">Pusat Bantuan</a></li>
+                    <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link nav-link-creator">Creator Studio</a></li>
+                    <li id="mobile-watchlist-item" hidden>
+                        <a href="index.html#koleksi" class="nav-watchlist-btn">Koleksi Saya</a>
+                    </li>
                 </ul>
+                <p class="mobile-drawer-label">Akun</p>
                 <div id="nav-auth-mobile" class="mobile-auth"></div>
             </div>
         </div>
     </header>
 
-    <main id="main-content" class="site-main">
+    <main id="main-content" class="site-main site-main-padded">
         <div class="container auth-wrapper">
-            <section class="auth-card" aria-labelledby="login-title">
-                <h1 id="login-title" class="auth-heading">Masuk ke FlipPlay</h1>
-                <p class="auth-desc">
-                    Gunakan akun user atau creator untuk menyimpan token sesi JWT.
-                </p>
-
-                <div id="login-notice" class="banner" hidden></div>
-                <div id="login-session-info" class="banner banner-info" hidden></div>
-                <div id="login-error" class="banner banner-error" hidden></div>
-
-                <form id="login-form" class="form-stack" novalidate>
-                    <div class="form-group">
-                        <label for="login-email" class="form-label">Email</label>
-                        <input
-                            type="email"
-                            id="login-email"
-                            name="email"
-                            class="form-input"
-                            autocomplete="email"
-                            placeholder="nama@domain.com"
-                            aria-describedby="login-email-error"
-                        >
-                        <p id="login-email-error" class="field-error" data-error-for="email" role="alert" hidden></p>
+            <div class="auth-shell">
+                <aside class="auth-brand-panel" aria-label="Ringkasan akses FlipPlay">
+                    <div>
+                        <p class="type-overline">Akses Akun FlipPlay</p>
+                        <h2 class="auth-brand-heading">
+                            Lanjutkan eksplorasi dan <span class="text-gradient">koleksi Anda.</span>
+                        </h2>
                     </div>
 
-                    <div class="form-group">
-                        <label for="login-password" class="form-label">Password</label>
-                        <input
-                            type="password"
-                            id="login-password"
-                            name="password"
-                            class="form-input"
-                            autocomplete="current-password"
-                            placeholder="Masukkan password Anda"
-                            aria-describedby="login-password-error"
-                        >
-                        <p id="login-password-error" class="field-error" data-error-for="password" role="alert" hidden></p>
-                    </div>
+                    <p class="auth-brand-desc">
+                        Masuk ke akun FlipPlay untuk membuka koleksi pribadi Anda. Hak akses menu dan halaman menyesuaikan role akun secara otomatis.
+                    </p>
 
-                    <button type="submit" id="login-submit" class="btn btn-primary btn-full">
-                        Masuk ke Akun
-                    </button>
-                </form>
+                    <ul class="auth-feature-list">
+                        <li class="auth-feature-item">
+                            <span class="auth-feature-icon" aria-hidden="true">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                    <path d="M7 8h10M7 12h6"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <p class="auth-feature-title">Katalog Anime, Manga, dan Drama</p>
+                                <p class="auth-feature-desc">Data langsung dari database REST API lengkap dengan pencarian, filter, dan detail sinopsis.</p>
+                            </div>
+                        </li>
+                        <li class="auth-feature-item">
+                            <span class="auth-feature-icon" aria-hidden="true">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <p class="auth-feature-title">Koleksi Saya</p>
+                                <p class="auth-feature-desc">Simpan dan kelola daftar tontonan pribadi yang terhubung ke akun Anda.</p>
+                            </div>
+                        </li>
+                        <li class="auth-feature-item">
+                            <span class="auth-feature-icon" aria-hidden="true">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9"></path>
+                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <p class="auth-feature-title">Creator Studio</p>
+                                <p class="auth-feature-desc">Menu pengelolaan konten dan upload cover terbuka khusus untuk akun dengan role creator.</p>
+                            </div>
+                        </li>
+                    </ul>
 
-                <p class="auth-footer-note">
-                    Belum punya akun? <a href="register.html" class="text-link">Daftar sekarang</a>
-                </p>
-            </section>
+                    <p class="auth-role-note">
+                        Akun <strong>user</strong> dapat menyimpan koleksi pribadi, sedangkan akun <strong>creator</strong> memperoleh akses penuh ke Creator Studio.
+                    </p>
+                </aside>
+
+                <section class="auth-card" aria-labelledby="login-title">
+                    <nav class="auth-switcher" aria-label="Beralih halaman autentikasi">
+                        <a href="login.html" class="auth-switch-link" aria-current="page">Masuk</a>
+                        <a href="register.html" class="auth-switch-link">Daftar Akun</a>
+                    </nav>
+
+                    <h1 id="login-title" class="auth-heading">Masuk ke FlipPlay</h1>
+                    <p class="auth-desc">
+                        Masukkan email dan password akun user atau creator Anda.
+                    </p>
+
+                    <div id="login-notice" class="banner" hidden></div>
+                    <div id="login-session-info" class="banner banner-info" hidden></div>
+                    <div id="login-error" class="banner banner-error" hidden></div>
+
+                    <form id="login-form" class="form-stack" novalidate>
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">Email</label>
+                            <div class="input-with-icon">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                    <path d="M22 6l-10 7L2 6"></path>
+                                </svg>
+                                <input
+                                    type="email"
+                                    id="login-email"
+                                    name="email"
+                                    class="form-input"
+                                    autocomplete="email"
+                                    placeholder="nama@domain.com"
+                                    aria-describedby="login-email-error"
+                                >
+                            </div>
+                            <p id="login-email-error" class="field-error" data-error-for="email" role="alert" hidden></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">Password</label>
+                            <div class="input-with-icon password-field-wrap">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                </svg>
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    name="password"
+                                    class="form-input"
+                                    autocomplete="current-password"
+                                    placeholder="Masukkan password Anda"
+                                    aria-describedby="login-password-error"
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle-btn"
+                                    data-password-toggle="login-password"
+                                    aria-controls="login-password"
+                                    aria-pressed="false"
+                                    aria-label="Tampilkan password"
+                                >Tampilkan</button>
+                            </div>
+                            <p id="login-password-error" class="field-error" data-error-for="password" role="alert" hidden></p>
+                        </div>
+
+                        <button type="submit" id="login-submit" class="btn btn-primary btn-full btn-lg">
+                            Masuk ke Akun
+                        </button>
+                    </form>
+
+                    <p class="auth-footer-note">
+                        Belum punya akun? <a href="register.html" class="text-link">Daftar sekarang</a>
+                    </p>
+                </section>
+            </div>
         </div>
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <span><strong class="footer-brand">FlipPlay</strong> Katalog Anime, Manga, dan Drama</span>
-            <span>Praktikum Pemrograman Web Modul 6, Universitas Muhammadiyah Malang</span>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <a href="index.html" class="footer-brand-wrap" aria-label="Beranda FlipPlay">
+                        <span class="brand-mark" aria-hidden="true">FP</span>
+                        <span class="footer-brand">FlipPlay</span>
+                    </a>
+                    <p class="footer-pitch">
+                        Platform katalog Anime, Manga, dan Drama dengan fitur Koleksi Saya dan ruang pengelolaan konten Creator Studio.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <p class="footer-col-title">Eksplorasi</p>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home" class="footer-link">Beranda</a></li>
+                        <li><a href="index.html#pilihan" class="footer-link">Pilihan Rating Tertinggi</a></li>
+                        <li><a href="index.html#katalog" class="footer-link">Katalog Media</a></li>
+                        <li><a href="index.html#format" class="footer-link">Format Hiburan</a></li>
+                        <li data-role="creator" hidden><a href="creator-studio.html" class="footer-link">Creator Studio</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <p class="footer-col-title">Akun &amp; Bantuan</p>
+                    <ul class="footer-links">
+                        <li><a href="index.html#bantuan" class="footer-link">Pusat Bantuan &amp; FAQ</a></li>
+                        <li><a href="login.html" class="footer-link">Masuk</a></li>
+                        <li><a href="register.html" class="footer-link">Daftar Akun</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Praktikum Pemrograman Web Modul 6, Universitas Muhammadiyah Malang</span>
+                <a href="#site-header" class="footer-top-link">Kembali ke atas</a>
+            </div>
         </div>
     </footer>
 

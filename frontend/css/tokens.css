@@ -1,0 +1,203 @@
+/* FlipPlay Design System: Foundation Tokens
+ * Single source of truth for palette, elevation, typography, spacing,
+ * radii, shadows, container widths, icons, z-index, and motion.
+ *
+ * Breakpoints reference (continuous mobile-first ladder across 320px..1920px):
+ *   350px         : ultra-narrow smartphones (320px -> 1-col generous cards, compact header)
+ *   560px         : smartphones (360px, 375px, 390px, 393px, 414px, 430px -> 2-col grid, bottom-sheet modal)
+ *   640px         : small tablet (600px -> stacked spotlight, detail hero, 2x2 stats)
+ *   719px         : 3-column to 2-column catalog grid switch
+ *   768px         : tablet portrait (768px, 820px -> 16px form inputs to prevent iOS auto-zoom)
+ *   960px         : mobile header actions + overlay drawer & vertical Creator Studio / auth stack
+ *   1100px        : compact desktop navbar density for 1024px landscape tablets
+ *   1180px        : tighter small-laptop hero/studio spacing
+ *   1680px        : widescreen desktop (1920px -> 1380px container, 5-column poster wall)
+ *
+ * WCAG AA contrast verified across surface-0..surface-3:
+ *   --text-primary on --surface-2   : 16.79:1 (PASS)
+ *   --text-secondary on --surface-2 :  8.39:1 (PASS)
+ *   --text-muted on --surface-2     :  6.91:1 (PASS)
+ *   --border-control on --surface-2 :  3.62:1 (PASS >= 3.0:1 UI boundary)
+ *   --brand-400 on --surface-2      :  9.52:1 (PASS)
+ */
+
+:root {
+    /* 1. Elevation & Surface Ladder (5-tier dark cinema) */
+    --surface-0: #0b0c14;
+    --surface-1: #111320;
+    --surface-2: #161828;
+    --surface-3: #1d2036;
+    --surface-overlay: #232742;
+
+    /* 2. Text Hierarchy */
+    --text-primary: #f8fafc;
+    --text-secondary: #a5b4cf;
+    --text-muted: #94a3c0;
+    --text-placeholder: #8b9ab5;
+    --text-inverse: #ffffff;
+
+    /* 3. Borders */
+    --border-hairline: #23263d;
+    --border-subtle: #2d314f;
+    --border-chip: #3c4268;
+    --border-control: #676f9c;
+
+    /* 4. Brand Violet Scale */
+    --brand-300: #d8ccff;
+    --brand-400: #c4b5fd;
+    --brand-500: #a78bfa;
+    --brand-600: #7c3aed;
+    --brand-700: #6d28d9;
+    --brand-800: #5b21b6;
+    --brand-gradient: linear-gradient(135deg, var(--brand-600) 0%, var(--brand-700) 100%);
+    --brand-gradient-hover: linear-gradient(135deg, #8b5cf6 0%, var(--brand-600) 100%);
+    --brand-text-gradient: linear-gradient(135deg, var(--brand-300) 0%, var(--brand-500) 55%, #818cf8 100%);
+    --focus-ring: var(--brand-500);
+
+    /* 5. Editorial & Category Accents */
+    --accent-rating: #fbbf24;
+    --accent-rating-bg: rgba(17, 19, 32, 0.92);
+    --accent-rating-border: rgba(251, 191, 36, 0.45);
+
+    --cat-anime-bg: #1c1635;
+    --cat-anime-text: #c4b5fd;
+    --cat-anime-border: rgba(167, 139, 250, 0.48);
+    --cat-anime-rule: #8b5cf6;
+
+    --cat-manga-bg: #111e33;
+    --cat-manga-text: #93c5fd;
+    --cat-manga-border: rgba(147, 197, 253, 0.42);
+    --cat-manga-rule: #60a5fa;
+
+    --cat-drama-bg: #0d2922;
+    --cat-drama-text: #6ee7b7;
+    --cat-drama-border: rgba(110, 231, 183, 0.4);
+    --cat-drama-rule: #34d399;
+
+    --bookmark-active-bg: #2b1220;
+    --bookmark-active-text: #fda4af;
+    --bookmark-active-border: #fb7185;
+
+    /* 6. Semantic Status Tokens */
+    --danger-solid: #b91c1c;
+    --danger-solid-hover: #991b1b;
+    --danger-text: #fca5a5;
+    --danger-field: #f87171;
+    --danger-bg: #2a1219;
+    --danger-border: #991b1b;
+
+    --success-text: #6ee7b7;
+    --success-bg: #0d2922;
+    --success-border: #047857;
+
+    --warning-text: #fde68a;
+    --warning-bg: #29200d;
+    --warning-border: #b45309;
+
+    --info-text: #c4b5fd;
+    --info-bg: #1c1635;
+    --info-border: var(--brand-600);
+
+    /* 7. Typography Scale (10 formal roles) */
+    --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    --text-display: clamp(1.9rem, 4vw, 3.15rem);
+    --leading-display: 1.08;
+    --tracking-display: -0.03em;
+
+    --text-h1: clamp(1.75rem, 3.1vw, 2.35rem);
+    --leading-h1: 1.15;
+    --tracking-h1: -0.025em;
+
+    --text-h2: clamp(1.45rem, 2.5vw, 1.95rem);
+    --leading-h2: 1.2;
+    --tracking-h2: -0.02em;
+
+    --text-h3: 1.2rem;
+    --leading-h3: 1.28;
+
+    --text-h4: 1.02rem;
+    --leading-h4: 1.32;
+
+    --text-body-lg: 1.05rem;
+    --leading-body-lg: 1.65;
+
+    --text-body: 0.9375rem;
+    --leading-body: 1.55;
+
+    --text-label: 0.875rem;
+    --leading-label: 1.35;
+
+    --text-caption: 0.8125rem;
+    --leading-caption: 1.4;
+
+    --text-overline: 0.75rem;
+    --leading-overline: 1.25;
+    --tracking-overline: 0.06em;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-extrabold: 800;
+
+    /* 8. Spacing Scale (4px base grid) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 28px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-14: 56px;
+    --space-16: 64px;
+
+    /* 9. Border Radius Scale */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-pill: 999px;
+
+    /* 10. Shadow & Elevation System */
+    --shadow-xs: 0 2px 6px rgba(0, 0, 0, 0.28);
+    --shadow-sm: 0 10px 26px rgba(0, 0, 0, 0.36);
+    --shadow-md: 0 18px 38px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
+    --shadow-brand: 0 6px 18px rgba(109, 40, 217, 0.28);
+    --shadow-brand-hover: 0 8px 22px rgba(124, 58, 237, 0.4);
+
+    /* 11. Layout, Grid, Z-Index, Icon Sizing & Motion */
+    --container-max: 1240px;
+    --container-narrow: 468px;
+    --header-height: 70px;
+    --tap-target: 44px;
+
+    --grid-gap: var(--space-6);
+    --grid-gap-sm: var(--space-4);
+    --grid-gap-xs: var(--space-3);
+
+    --z-header: 50;
+    --z-modal: 100;
+    --z-toast: 150;
+    --z-skip: 200;
+
+    --icon-xs: 14px;
+    --icon-sm: 16px;
+    --icon-md: 18px;
+    --icon-lg: 20px;
+    --icon-xl: 24px;
+
+    --duration-instant: 110ms;
+    --duration-fast: 160ms;
+    --duration-base: 220ms;
+    --duration-slow: 320ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}

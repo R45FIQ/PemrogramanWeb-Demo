@@ -8,19 +8,38 @@ import {
 import { initNavigation } from './navigation.js';
 import {
     applyFieldErrors,
+    bindPasswordToggles,
     clearFieldErrors,
+    createEl,
     hideBanner,
     setSubmitState,
     showBanner,
 } from './ui.js';
 
 initNavigation();
+bindPasswordToggles();
 
 const noticeBanner = document.getElementById('login-notice');
 const sessionInfoBanner = document.getElementById('login-session-info');
 const errorBanner = document.getElementById('login-error');
 const form = document.getElementById('login-form');
 const submitBtn = document.getElementById('login-submit');
+
+function setFormFieldsDisabled(targetForm, disabled) {
+    targetForm.querySelectorAll('input, button[data-password-toggle]').forEach((el) => {
+        el.disabled = disabled;
+    });
+}
+
+function clearSingleFieldError(targetForm, field) {
+    if (!field || !field.name) return;
+    field.removeAttribute('aria-invalid');
+    const slot = targetForm.querySelector(`[data-error-for="${field.name}"]`);
+    if (slot) {
+        slot.textContent = '';
+        slot.hidden = true;
+    }
+}
 
 // Tampilkan pesan pengalihan dari route guard, 401 session expired, registrasi, atau logout.
 const notice = consumeAuthNotice();
@@ -34,12 +53,27 @@ if (isAuthenticated()) {
     const activeRole = getUserRole() || 'user';
     showBanner(
         sessionInfoBanner,
-        `Saat ini masuk sebagai ${activeName} (role: ${activeRole}). Isi form di bawah untuk berganti akun.`,
+        `Saat ini masuk sebagai ${activeName} (role: ${activeRole}). Isi form di bawah untuk berganti akun. `,
         'info'
+    );
+    sessionInfoBanner.appendChild(
+        createEl('a', {
+            href: 'index.html',
+            className: 'text-link',
+            textContent: 'Kembali ke Katalog',
+        })
     );
 }
 
 if (form) {
+    // Hapus error per field segera saat pengguna memperbaiki input.
+    form.querySelectorAll('input').forEach((input) => {
+        input.addEventListener('input', () => {
+            clearSingleFieldError(form, input);
+            hideBanner(errorBanner);
+        });
+    });
+
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
         clearFieldErrors(form);
@@ -49,6 +83,7 @@ if (form) {
         const password = form.elements.password.value;
 
         setSubmitState(submitBtn, true, 'Memproses login...');
+        setFormFieldsDisabled(form, true);
 
         try {
             await loginUser({ email, password });
@@ -65,10 +100,17 @@ if (form) {
                     'Email atau password tidak valid. Periksa kembali kredensial Anda.',
                     'error'
                 );
+            } else if (error.isNetworkError) {
+                showBanner(
+                    errorBanner,
+                    'Server API tidak dapat dihubungi. Pastikan backend Laravel berjalan lalu coba lagi.',
+                    'error'
+                );
             } else {
                 showBanner(errorBanner, error.message, 'error');
             }
         } finally {
+            setFormFieldsDisabled(form, false);
             setSubmitState(submitBtn, false);
         }
     });

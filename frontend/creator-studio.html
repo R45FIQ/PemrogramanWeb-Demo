@@ -2,18 +2,18 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Creator Studio - FlipPlay</title>
     <meta name="description" content="Kelola konten katalog FlipPlay khusus akun dengan role creator.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-    <header class="site-header">
+    <header id="site-header" class="site-header">
         <div class="container">
             <nav class="nav-bar" aria-label="Navigasi utama">
                 <a href="index.html" class="brand-link" aria-label="Beranda FlipPlay">
@@ -23,260 +23,367 @@
 
                 <div class="nav-desktop">
                     <ul class="nav-links">
-                        <li><a href="index.html" class="nav-link">Katalog</a></li>
-                        <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link" aria-current="page">Creator Studio</a></li>
+                        <li><a href="index.html#home" class="nav-link">Beranda</a></li>
+                        <li><a href="index.html#katalog" class="nav-link">Katalog</a></li>
+                        <li><a href="index.html#format" class="nav-link">Format</a></li>
+                        <li><a href="index.html#bantuan" class="nav-link">Bantuan</a></li>
+                        <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link nav-link-creator" aria-current="page">Creator Studio</a></li>
                     </ul>
-                    <div id="nav-auth-desktop" class="nav-auth"></div>
+
+                    <div class="nav-right">
+                        <a href="index.html#koleksi" id="nav-watchlist-btn" class="nav-watchlist-btn" hidden>
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+                            </svg>
+                            <span>Koleksi</span>
+                        </a>
+                        <div id="nav-auth-desktop" class="nav-auth"></div>
+                    </div>
                 </div>
 
-                <button
-                    type="button"
-                    id="menu-toggle"
-                    class="menu-toggle"
-                    aria-controls="mobile-drawer"
-                    aria-expanded="false"
-                    aria-label="Buka menu navigasi"
-                >
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                        <path d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
+                <div class="nav-mobile-actions">
+                    <button
+                        type="button"
+                        id="menu-toggle"
+                        class="menu-toggle"
+                        aria-controls="mobile-drawer"
+                        aria-expanded="false"
+                        aria-label="Buka menu navigasi"
+                    >
+                        <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <span class="menu-toggle-label">Menu</span>
+                    </button>
+                </div>
             </nav>
 
             <div id="mobile-drawer" class="mobile-drawer">
+                <p class="mobile-drawer-label">Navigasi</p>
                 <ul class="mobile-nav-list">
-                    <li><a href="index.html" class="nav-link">Katalog</a></li>
-                    <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link" aria-current="page">Creator Studio</a></li>
+                    <li><a href="index.html#home" class="nav-link">Beranda</a></li>
+                    <li><a href="index.html#pilihan" class="nav-link">Pilihan Teratas</a></li>
+                    <li><a href="index.html#katalog" class="nav-link">Katalog Media</a></li>
+                    <li><a href="index.html#format" class="nav-link">Format Hiburan</a></li>
+                    <li><a href="index.html#bantuan" class="nav-link">Pusat Bantuan</a></li>
+                    <li data-role="creator" hidden><a href="creator-studio.html" class="nav-link nav-link-creator" aria-current="page">Creator Studio</a></li>
+                    <li id="mobile-watchlist-item" hidden>
+                        <a href="index.html#koleksi" class="nav-watchlist-btn">Koleksi Saya</a>
+                    </li>
                 </ul>
+                <p class="mobile-drawer-label">Akun</p>
                 <div id="nav-auth-mobile" class="mobile-auth"></div>
             </div>
         </div>
     </header>
 
-    <main id="main-content" class="site-main">
+    <main id="main-content" class="site-main site-main-padded studio-backdrop">
         <div class="container">
             <section class="page-intro" aria-labelledby="studio-heading">
                 <div>
+                    <p class="type-overline">Ruang Kerja Creator</p>
                     <h1 id="studio-heading" class="page-title">Creator Studio</h1>
                     <p class="page-subtitle">
-                        Tambahkan, ubah, unggah cover, dan hapus konten katalog FlipPlay. Perubahan langsung tampil pada halaman utama.
+                        Kelola konten katalog FlipPlay, unggah poster cover, dan perbarui metadata media langsung ke database API.
                     </p>
                 </div>
-                <a href="index.html" class="btn btn-secondary">Lihat Katalog Publik</a>
+                <div class="studio-header-actions">
+                    <button type="button" id="new-content-btn" class="btn btn-primary">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14"></path>
+                        </svg>
+                        <span>Konten Baru</span>
+                    </button>
+                    <a href="index.html#katalog" class="btn btn-secondary">Lihat Katalog Publik</a>
+                </div>
             </section>
 
             <div id="studio-banner" class="banner" hidden></div>
 
+            <section id="studio-overview" class="studio-overview-strip" aria-label="Ringkasan konten katalog">
+                <div class="studio-overview-item">
+                    <p id="studio-stat-total" class="studio-overview-value">-</p>
+                    <p class="studio-overview-label">Total Konten</p>
+                </div>
+                <div class="studio-overview-item">
+                    <p id="studio-stat-covers" class="studio-overview-value">-</p>
+                    <p class="studio-overview-label">Dengan Cover</p>
+                </div>
+                <div class="studio-overview-item">
+                    <p id="studio-stat-anime" class="studio-overview-value">-</p>
+                    <p class="studio-overview-label">Anime</p>
+                </div>
+                <div class="studio-overview-item">
+                    <p id="studio-stat-other" class="studio-overview-value">-</p>
+                    <p class="studio-overview-label">Manga &amp; Drama</p>
+                </div>
+            </section>
+
             <div id="studio-workbench" class="studio-grid">
                 <!-- Panel Form Tambah / Edit -->
-                <section class="studio-panel" aria-labelledby="form-panel-title">
+                <section class="studio-panel studio-panel-form" aria-labelledby="form-panel-title">
                     <div class="studio-panel-header">
                         <h2 id="form-panel-title" class="studio-panel-title">Tambah Konten Baru</h2>
-                        <button type="button" id="cancel-edit-btn" class="btn btn-ghost btn-sm" hidden>Batal Edit</button>
+                    </div>
+
+                    <div id="studio-mode-banner" class="studio-mode-banner" role="status" aria-live="polite" hidden>
+                        <div class="studio-mode-meta">
+                            <p class="studio-mode-kicker">Mode Edit Aktif</p>
+                            <p id="studio-mode-title" class="studio-mode-title"></p>
+                        </div>
+                        <button type="button" id="cancel-edit-btn" class="btn btn-ghost btn-sm">Batal Edit</button>
                     </div>
 
                     <div id="form-banner" class="banner" hidden></div>
 
                     <form id="media-form" class="form-stack" novalidate>
-                        <div class="form-group">
-                            <label for="media-title" class="form-label">Judul media</label>
-                            <input
-                                type="text"
-                                id="media-title"
-                                name="title"
-                                class="form-input"
-                                placeholder="Contoh: Vinland Saga"
-                                aria-describedby="media-title-error"
-                            >
-                            <p id="media-title-error" class="field-error" data-error-for="title" role="alert" hidden></p>
-                        </div>
-
-                        <div class="form-row-2">
-                            <div class="form-group">
-                                <label for="media-type" class="form-label">Jenis media</label>
-                                <select id="media-type" name="type" class="form-select" aria-describedby="media-type-error">
-                                    <option value="">Pilih jenis media</option>
-                                    <option value="Anime">Anime</option>
-                                    <option value="Manga">Manga</option>
-                                    <option value="Drama">Drama</option>
-                                </select>
-                                <p id="media-type-error" class="field-error" data-error-for="type" role="alert" hidden></p>
-                            </div>
+                        <!-- 1. Informasi Utama -->
+                        <fieldset class="form-section form-section-first">
+                            <legend class="form-section-legend">1. Informasi Utama</legend>
 
                             <div class="form-group">
-                                <label for="media-genre" class="form-label">Genre</label>
+                                <label for="media-title" class="form-label">Judul media</label>
                                 <input
                                     type="text"
-                                    id="media-genre"
-                                    name="genre"
+                                    id="media-title"
+                                    name="title"
                                     class="form-input"
-                                    placeholder="Contoh: Action Fantasy"
-                                    aria-describedby="media-genre-error"
+                                    placeholder="Vinland Saga"
+                                    aria-describedby="media-title-error"
                                 >
-                                <p id="media-genre-error" class="field-error" data-error-for="genre" role="alert" hidden></p>
-                            </div>
-                        </div>
-
-                        <div class="form-row-2">
-                            <div class="form-group">
-                                <label for="media-rating" class="form-label">
-                                    Rating <span class="form-optional">(0 - 10, opsional)</span>
-                                </label>
-                                <input
-                                    type="number"
-                                    id="media-rating"
-                                    name="rating"
-                                    class="form-input"
-                                    step="0.1"
-                                    min="0"
-                                    max="10"
-                                    placeholder="8.5"
-                                    aria-describedby="media-rating-error"
-                                >
-                                <p id="media-rating-error" class="field-error" data-error-for="rating" role="alert" hidden></p>
+                                <p id="media-title-error" class="field-error" data-error-for="title" role="alert" hidden></p>
                             </div>
 
-                            <div class="form-group">
-                                <label for="media-release-year" class="form-label">
-                                    Tahun rilis <span class="form-optional">(opsional)</span>
-                                </label>
-                                <input
-                                    type="number"
-                                    id="media-release-year"
-                                    name="release_year"
-                                    class="form-input"
-                                    placeholder="2024"
-                                    aria-describedby="media-release-year-error"
-                                >
-                                <p id="media-release-year-error" class="field-error" data-error-for="release_year" role="alert" hidden></p>
-                            </div>
-                        </div>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="media-type" class="form-label">Jenis media</label>
+                                    <select id="media-type" name="type" class="form-select" aria-describedby="media-type-error">
+                                        <option value="">Pilih jenis media</option>
+                                        <option value="Anime">Anime</option>
+                                        <option value="Manga">Manga</option>
+                                        <option value="Drama">Drama</option>
+                                    </select>
+                                    <p id="media-type-error" class="field-error" data-error-for="type" role="alert" hidden></p>
+                                </div>
 
-                        <!-- Atribut opsional sesuai jenis media pada StoreMediaRequest -->
-                        <div class="form-row-2" data-field-group="episodes-studio">
-                            <div class="form-group" data-field-wrap="episodes">
-                                <label for="media-episodes" class="form-label">
-                                    Jumlah episode <span class="form-optional">(opsional)</span>
-                                </label>
-                                <input
-                                    type="number"
-                                    id="media-episodes"
-                                    name="episodes"
-                                    class="form-input"
-                                    min="1"
-                                    placeholder="12"
-                                    aria-describedby="media-episodes-error"
-                                >
-                                <p id="media-episodes-error" class="field-error" data-error-for="episodes" role="alert" hidden></p>
-                            </div>
-
-                            <div class="form-group" data-field-wrap="studio">
-                                <label for="media-studio" class="form-label">
-                                    Studio <span class="form-optional">(opsional)</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    id="media-studio"
-                                    name="studio"
-                                    class="form-input"
-                                    placeholder="Contoh: Madhouse"
-                                    aria-describedby="media-studio-error"
-                                >
-                                <p id="media-studio-error" class="field-error" data-error-for="studio" role="alert" hidden></p>
-                            </div>
-                        </div>
-
-                        <div class="form-row-2" data-field-group="chapters-author" hidden>
-                            <div class="form-group" data-field-wrap="chapters">
-                                <label for="media-chapters" class="form-label">
-                                    Jumlah chapter <span class="form-optional">(opsional)</span>
-                                </label>
-                                <input
-                                    type="number"
-                                    id="media-chapters"
-                                    name="chapters"
-                                    class="form-input"
-                                    min="1"
-                                    placeholder="120"
-                                    aria-describedby="media-chapters-error"
-                                >
-                                <p id="media-chapters-error" class="field-error" data-error-for="chapters" role="alert" hidden></p>
-                            </div>
-
-                            <div class="form-group" data-field-wrap="author">
-                                <label for="media-author" class="form-label">
-                                    Penulis / Mangaka <span class="form-optional">(opsional)</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    id="media-author"
-                                    name="author"
-                                    class="form-input"
-                                    placeholder="Contoh: Eiichiro Oda"
-                                    aria-describedby="media-author-error"
-                                >
-                                <p id="media-author-error" class="field-error" data-error-for="author" role="alert" hidden></p>
-                            </div>
-                        </div>
-
-                        <div class="form-group" data-field-wrap="country" hidden>
-                            <label for="media-country" class="form-label">
-                                Negara asal <span class="form-optional">(opsional)</span>
-                            </label>
-                            <input
-                                type="text"
-                                id="media-country"
-                                name="country"
-                                class="form-input"
-                                placeholder="Contoh: Jepang"
-                                aria-describedby="media-country-error"
-                            >
-                            <p id="media-country-error" class="field-error" data-error-for="country" role="alert" hidden></p>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="media-description" class="form-label">
-                                Deskripsi <span class="form-optional">(opsional)</span>
-                            </label>
-                            <textarea
-                                id="media-description"
-                                name="description"
-                                class="form-textarea"
-                                placeholder="Ringkasan cerita media"
-                                aria-describedby="media-description-error"
-                            ></textarea>
-                            <p id="media-description-error" class="field-error" data-error-for="description" role="alert" hidden></p>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="media-cover" class="form-label">
-                                Gambar cover <span class="form-optional">(JPG, JPEG, PNG, WEBP, maks. 10 MB, opsional)</span>
-                            </label>
-                            <div class="file-input-wrap">
-                                <input
-                                    type="file"
-                                    id="media-cover"
-                                    name="cover"
-                                    class="file-input"
-                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                                    aria-describedby="media-cover-hint media-cover-error"
-                                >
-                                <p id="media-cover-hint" class="form-hint">
-                                    Saat mengedit, kosongkan jika ingin mempertahankan cover lama.
-                                </p>
-                                <div id="cover-preview-box" class="cover-preview-box" hidden>
-                                    <img id="cover-preview-img" class="cover-preview-img" width="72" height="96" alt="Pratinjau cover media">
-                                    <div class="cover-preview-meta">
-                                        <span id="cover-preview-label">Pratinjau cover</span>
-                                        <span id="cover-preview-name" class="cover-preview-name"></span>
-                                    </div>
+                                <div class="form-group">
+                                    <label for="media-genre" class="form-label">Genre</label>
+                                    <input
+                                        type="text"
+                                        id="media-genre"
+                                        name="genre"
+                                        class="form-input"
+                                        placeholder="Action, Fantasy"
+                                        aria-describedby="media-genre-error"
+                                    >
+                                    <p id="media-genre-error" class="field-error" data-error-for="genre" role="alert" hidden></p>
                                 </div>
                             </div>
-                            <p id="media-cover-error" class="field-error" data-error-for="cover" role="alert" hidden></p>
-                        </div>
+
+                            <div class="form-group">
+                                <label for="media-description" class="form-label">
+                                    Deskripsi <span class="form-optional">(opsional)</span>
+                                </label>
+                                <textarea
+                                    id="media-description"
+                                    name="description"
+                                    class="form-textarea"
+                                    placeholder="Ringkasan cerita media"
+                                    aria-describedby="media-description-error"
+                                ></textarea>
+                                <p id="media-description-error" class="field-error" data-error-for="description" role="alert" hidden></p>
+                            </div>
+                        </fieldset>
+
+                        <!-- 2. Metadata & Atribut -->
+                        <fieldset class="form-section">
+                            <legend class="form-section-legend">2. Metadata &amp; Atribut</legend>
+
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="media-rating" class="form-label">
+                                        Rating <span class="form-optional">(0 - 10, opsional)</span>
+                                    </label>
+                                    <input
+                                        type="number"
+                                        id="media-rating"
+                                        name="rating"
+                                        class="form-input"
+                                        step="0.1"
+                                        min="0"
+                                        max="10"
+                                        placeholder="8.5"
+                                        aria-describedby="media-rating-error"
+                                    >
+                                    <p id="media-rating-error" class="field-error" data-error-for="rating" role="alert" hidden></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="media-release-year" class="form-label">
+                                        Tahun rilis <span class="form-optional">(opsional)</span>
+                                    </label>
+                                    <input
+                                        type="number"
+                                        id="media-release-year"
+                                        name="release_year"
+                                        class="form-input"
+                                        placeholder="2024"
+                                        aria-describedby="media-release-year-error"
+                                    >
+                                    <p id="media-release-year-error" class="field-error" data-error-for="release_year" role="alert" hidden></p>
+                                </div>
+                            </div>
+
+                            <div class="contextual-fields-box">
+                                <p id="contextual-fields-label" class="contextual-fields-label">Atribut Khusus Anime</p>
+
+                                <div class="form-row-2" data-field-group="episodes-studio">
+                                    <div class="form-group" data-field-wrap="episodes">
+                                        <label for="media-episodes" class="form-label">
+                                            Jumlah episode <span class="form-optional">(opsional)</span>
+                                        </label>
+                                        <input
+                                            type="number"
+                                            id="media-episodes"
+                                            name="episodes"
+                                            class="form-input"
+                                            min="1"
+                                            placeholder="12"
+                                            aria-describedby="media-episodes-error"
+                                        >
+                                        <p id="media-episodes-error" class="field-error" data-error-for="episodes" role="alert" hidden></p>
+                                    </div>
+
+                                    <div class="form-group" data-field-wrap="studio">
+                                        <label for="media-studio" class="form-label">
+                                            Studio <span class="form-optional">(opsional)</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            id="media-studio"
+                                            name="studio"
+                                            class="form-input"
+                                            placeholder="Madhouse"
+                                            aria-describedby="media-studio-error"
+                                        >
+                                        <p id="media-studio-error" class="field-error" data-error-for="studio" role="alert" hidden></p>
+                                    </div>
+                                </div>
+
+                                <div class="form-row-2" data-field-group="chapters-author" hidden>
+                                    <div class="form-group" data-field-wrap="chapters">
+                                        <label for="media-chapters" class="form-label">
+                                            Jumlah chapter <span class="form-optional">(opsional)</span>
+                                        </label>
+                                        <input
+                                            type="number"
+                                            id="media-chapters"
+                                            name="chapters"
+                                            class="form-input"
+                                            min="1"
+                                            placeholder="120"
+                                            aria-describedby="media-chapters-error"
+                                        >
+                                        <p id="media-chapters-error" class="field-error" data-error-for="chapters" role="alert" hidden></p>
+                                    </div>
+
+                                    <div class="form-group" data-field-wrap="author">
+                                        <label for="media-author" class="form-label">
+                                            Penulis / Mangaka <span class="form-optional">(opsional)</span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            id="media-author"
+                                            name="author"
+                                            class="form-input"
+                                            placeholder="Eiichiro Oda"
+                                            aria-describedby="media-author-error"
+                                        >
+                                        <p id="media-author-error" class="field-error" data-error-for="author" role="alert" hidden></p>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" data-field-wrap="country" hidden>
+                                    <label for="media-country" class="form-label">
+                                        Negara asal <span class="form-optional">(opsional)</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="media-country"
+                                        name="country"
+                                        class="form-input"
+                                        placeholder="Jepang"
+                                        aria-describedby="media-country-error"
+                                    >
+                                    <p id="media-country-error" class="field-error" data-error-for="country" role="alert" hidden></p>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- 3. Cover Media -->
+                        <fieldset class="form-section">
+                            <legend class="form-section-legend">3. Cover Media</legend>
+
+                            <div class="form-group">
+                                <span class="form-label">
+                                    Gambar cover <span class="form-optional">(opsional, rasio 3:4 direkomendasikan)</span>
+                                </span>
+                                <div id="cover-dropzone" class="upload-dropzone">
+                                    <input
+                                        type="file"
+                                        id="media-cover"
+                                        name="cover"
+                                        class="sr-only"
+                                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                        aria-describedby="media-cover-hint media-cover-error"
+                                    >
+
+                                    <div class="upload-dropzone-row">
+                                        <div class="upload-dropzone-copy">
+                                            <span class="upload-dropzone-icon" aria-hidden="true">
+                                                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <p class="upload-dropzone-title">Seret dan lepas gambar ke sini</p>
+                                                <p id="media-cover-hint" class="form-hint">
+                                                    Format JPG, JPEG, PNG, atau WEBP (maks. 10 MB). Saat edit, kosongkan untuk mempertahankan cover lama.
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <label for="media-cover" id="cover-browse-label" class="btn btn-secondary btn-sm upload-browse-btn">
+                                            Pilih File
+                                        </label>
+                                    </div>
+
+                                    <div id="cover-preview-box" class="cover-preview-card" hidden>
+                                        <img id="cover-preview-img" class="cover-preview-img" width="72" height="96" alt="Pratinjau cover media">
+                                        <div class="cover-preview-meta">
+                                            <span id="cover-preview-label">Pratinjau cover</span>
+                                            <span id="cover-preview-name" class="cover-preview-name"></span>
+                                            <span id="cover-preview-meta" class="cover-preview-sub"></span>
+                                        </div>
+                                        <button type="button" id="cover-clear-btn" class="btn btn-ghost btn-sm" hidden>
+                                            Hapus Pilihan
+                                        </button>
+                                    </div>
+
+                                    <div id="upload-progress" class="upload-progress" role="status" aria-live="polite" hidden>
+                                        <p id="upload-progress-text" class="upload-progress-text">Mengunggah cover dan menyimpan data...</p>
+                                        <div class="upload-progress-track" aria-hidden="true">
+                                            <div class="upload-progress-bar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p id="media-cover-error" class="field-error" data-error-for="cover" role="alert" hidden></p>
+                            </div>
+                        </fieldset>
 
                         <div class="studio-form-actions">
-                            <button type="submit" id="media-submit-btn" class="btn btn-primary btn-full">
+                            <button type="submit" id="media-submit-btn" class="btn btn-primary btn-full btn-lg">
                                 Simpan Konten
                             </button>
                         </div>
@@ -293,11 +400,15 @@
                     <form id="studio-search-form" class="search-row studio-toolbar" role="search">
                         <div class="search-field">
                             <label for="studio-search-input" class="sr-only">Cari konten di Creator Studio</label>
+                            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="M21 21l-4.35-4.35"></path>
+                            </svg>
                             <input
                                 type="search"
                                 id="studio-search-input"
                                 name="search"
-                                class="form-input"
+                                class="form-input form-input-search"
                                 placeholder="Cari judul konten..."
                                 autocomplete="off"
                             >
@@ -306,10 +417,38 @@
                         <button type="button" id="studio-search-clear" class="btn btn-ghost" hidden>Reset</button>
                     </form>
 
-                    <div id="studio-loading" class="state-panel" role="status">
-                        <div class="spinner" aria-hidden="true"></div>
-                        <p class="state-title">Memuat daftar konten</p>
-                        <p class="state-desc">Mengambil data dari endpoint Creator Studio.</p>
+                    <div class="studio-filter-row" role="group" aria-label="Filter jenis konten Creator Studio">
+                        <button type="button" class="filter-tab studio-type-tab is-active" data-type="" aria-pressed="true">Semua</button>
+                        <button type="button" class="filter-tab studio-type-tab" data-type="Anime" aria-pressed="false">Anime</button>
+                        <button type="button" class="filter-tab studio-type-tab" data-type="Manga" aria-pressed="false">Manga</button>
+                        <button type="button" class="filter-tab studio-type-tab" data-type="Drama" aria-pressed="false">Drama</button>
+                    </div>
+
+                    <div id="studio-loading" role="status" aria-live="polite">
+                        <p class="skeleton-status">Memuat daftar konten Creator Studio...</p>
+                        <div class="skeleton-studio-list" aria-hidden="true">
+                            <div class="skeleton-studio-item">
+                                <div class="skeleton skeleton-thumb"></div>
+                                <div>
+                                    <div class="skeleton skeleton-line"></div>
+                                    <div class="skeleton skeleton-line skeleton-line-sm"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-studio-item">
+                                <div class="skeleton skeleton-thumb"></div>
+                                <div>
+                                    <div class="skeleton skeleton-line"></div>
+                                    <div class="skeleton skeleton-line skeleton-line-sm"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-studio-item">
+                                <div class="skeleton skeleton-thumb"></div>
+                                <div>
+                                    <div class="skeleton skeleton-line"></div>
+                                    <div class="skeleton skeleton-line skeleton-line-sm"></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="studio-error" class="state-panel state-panel-error" role="alert" hidden>
@@ -320,7 +459,7 @@
 
                     <div id="studio-empty" class="state-panel" hidden>
                         <h3 class="state-title">Tidak ada konten ditemukan</h3>
-                        <p class="state-desc">Tambahkan konten baru melalui formulir di samping atau ubah kata kunci pencarian.</p>
+                        <p class="state-desc">Tambahkan konten baru melalui formulir di samping atau ubah filter pencarian.</p>
                     </div>
 
                     <div id="studio-list" class="studio-list" hidden></div>
@@ -337,14 +476,15 @@
             <div class="modal-header">
                 <h2 id="delete-modal-title" class="modal-title">Konfirmasi Hapus Konten</h2>
                 <button type="button" class="modal-close-btn" data-modal-close aria-label="Tutup dialog konfirmasi">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <path d="M18 6L6 18M6 6l12 12"></path>
                     </svg>
                 </button>
             </div>
             <div class="modal-body">
-                <p id="delete-modal-desc" class="detail-synopsis">
-                    Tindakan ini akan menghapus konten beserta file cover secara permanen dari server.
+                <div id="delete-target-box" class="delete-target-box" hidden></div>
+                <p id="delete-modal-desc" class="delete-target-warning">
+                    Tindakan ini akan menghapus konten beserta file cover secara permanen dari server dan tidak dapat dibatalkan.
                 </p>
                 <div id="delete-modal-error" class="banner banner-error" hidden></div>
             </div>
@@ -356,9 +496,43 @@
     </div>
 
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <span><strong class="footer-brand">FlipPlay</strong> Katalog Anime, Manga, dan Drama</span>
-            <span>Praktikum Pemrograman Web Modul 6, Universitas Muhammadiyah Malang</span>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <a href="index.html" class="footer-brand-wrap" aria-label="Beranda FlipPlay">
+                        <span class="brand-mark" aria-hidden="true">FP</span>
+                        <span class="footer-brand">FlipPlay</span>
+                    </a>
+                    <p class="footer-pitch">
+                        Platform katalog Anime, Manga, dan Drama dengan fitur Koleksi Saya dan ruang pengelolaan konten Creator Studio.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <p class="footer-col-title">Eksplorasi</p>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home" class="footer-link">Beranda</a></li>
+                        <li><a href="index.html#pilihan" class="footer-link">Pilihan Rating Tertinggi</a></li>
+                        <li><a href="index.html#katalog" class="footer-link">Katalog Media</a></li>
+                        <li><a href="index.html#format" class="footer-link">Format Hiburan</a></li>
+                        <li data-role="creator" hidden><a href="creator-studio.html" class="footer-link">Creator Studio</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <p class="footer-col-title">Akun &amp; Bantuan</p>
+                    <ul class="footer-links">
+                        <li><a href="index.html#bantuan" class="footer-link">Pusat Bantuan &amp; FAQ</a></li>
+                        <li><a href="login.html" class="footer-link">Masuk</a></li>
+                        <li><a href="register.html" class="footer-link">Daftar Akun</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>Praktikum Pemrograman Web Modul 6, Universitas Muhammadiyah Malang</span>
+                <a href="#site-header" class="footer-top-link">Kembali ke atas</a>
+            </div>
         </div>
     </footer>
 

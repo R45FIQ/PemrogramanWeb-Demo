@@ -86,6 +86,171 @@ export function hideBanner(container) {
     container.textContent = '';
 }
 
+function getToastRegion() {
+    let region = document.getElementById('toast-region');
+    if (!region) {
+        region = createEl('div', {
+            id: 'toast-region',
+            className: 'toast-region',
+            'aria-live': 'polite',
+            'aria-atomic': 'false',
+        });
+        document.body.appendChild(region);
+    }
+    return region;
+}
+
+/**
+ * Memeriksa preferensi reduced motion sistem pengguna.
+ */
+export function prefersReducedMotion() {
+    return (
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+}
+
+/**
+ * Memicu animasi masuk satu kali (GPU transform + opacity) tanpa layout shift.
+ */
+export function triggerEnterAnimation(el, className = 'is-entering') {
+    if (!el || prefersReducedMotion()) {
+        return;
+    }
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+    el.addEventListener(
+        'animationend',
+        () => {
+            el.classList.remove(className);
+        },
+        { once: true }
+    );
+}
+
+/**
+ * Umpan balik skala singkat satu kali untuk perubahan koleksi atau counter.
+ */
+export function pulseElement(el) {
+    if (!el || prefersReducedMotion()) {
+        return;
+    }
+    el.classList.remove('is-popping');
+    void el.offsetWidth;
+    el.classList.add('is-popping');
+    el.addEventListener(
+        'animationend',
+        () => {
+            el.classList.remove('is-popping');
+        },
+        { once: true }
+    );
+}
+
+/**
+ * Notifikasi toast non-intrusif untuk feedback aksi cepat (bookmark, CRUD, dll).
+ */
+export function showToast(message, type = 'info', duration = 4000) {
+    const region = getToastRegion();
+    const iconPath = BANNER_ICONS[type] || BANNER_ICONS.info;
+
+    const closeBtn = createEl('button', {
+        type: 'button',
+        className: 'toast-close',
+        'aria-label': 'Tutup notifikasi',
+        textContent: '×',
+    });
+
+    const progressBar =
+        duration > 0
+            ? createEl('span', { className: 'toast-progress', 'aria-hidden': 'true' })
+            : null;
+    if (progressBar) {
+        progressBar.style.setProperty('--toast-duration', `${duration}ms`);
+    }
+
+    const toast = createEl(
+        'div',
+        {
+            className: `toast toast-${type}`,
+            role: type === 'error' ? 'alert' : 'status',
+        },
+        [
+            createIcon(iconPath, 'banner-icon'),
+            createEl('span', { className: 'toast-message', textContent: message }),
+            closeBtn,
+            progressBar,
+        ]
+    );
+
+    let dismissed = false;
+    let remainingMs = duration;
+    let startedAt = 0;
+    let timerId = null;
+
+    const removeToast = () => {
+        if (toast.parentNode) {
+            toast.remove();
+        }
+    };
+
+    const dismiss = () => {
+        if (dismissed) {
+            return;
+        }
+        dismissed = true;
+        if (timerId !== null) {
+            window.clearTimeout(timerId);
+            timerId = null;
+        }
+        if (prefersReducedMotion()) {
+            removeToast();
+            return;
+        }
+        toast.classList.add('is-leaving');
+        window.setTimeout(removeToast, 160);
+    };
+
+    const scheduleTimer = (ms) => {
+        if (dismissed || ms <= 0) {
+            return;
+        }
+        startedAt = Date.now();
+        timerId = window.setTimeout(dismiss, ms);
+    };
+
+    const pauseTimer = () => {
+        if (timerId === null) {
+            return;
+        }
+        window.clearTimeout(timerId);
+        timerId = null;
+        remainingMs = Math.max(0, remainingMs - (Date.now() - startedAt));
+    };
+
+    const resumeTimer = () => {
+        if (dismissed || duration <= 0 || timerId !== null) {
+            return;
+        }
+        scheduleTimer(Math.max(400, remainingMs));
+    };
+
+    closeBtn.addEventListener('click', dismiss);
+    if (duration > 0) {
+        toast.addEventListener('mouseenter', pauseTimer);
+        toast.addEventListener('mouseleave', resumeTimer);
+        toast.addEventListener('focusin', pauseTimer);
+        toast.addEventListener('focusout', resumeTimer);
+    }
+
+    region.appendChild(toast);
+    if (duration > 0) {
+        scheduleTimer(duration);
+    }
+}
+
 export function clearFieldErrors(form) {
     if (!form) {
         return;
@@ -192,23 +357,86 @@ export function createStarIcon() {
     return svg;
 }
 
+export function createHeartIcon({ filled = false } = {}) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '18');
+    svg.setAttribute('height', '18');
+    svg.setAttribute('fill', filled ? 'currentColor' : 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute(
+        'd',
+        'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'
+    );
+    svg.appendChild(path);
+    return svg;
+}
+
+export function bindPasswordToggles(root = document) {
+    root.querySelectorAll('[data-password-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.dataset.passwordToggle;
+            const input = targetId ? document.getElementById(targetId) : null;
+            if (!input) {
+                return;
+            }
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+            btn.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+            btn.textContent = show ? 'Sembunyikan' : 'Tampilkan';
+        });
+    });
+}
+
+const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 const activeModalState = {
     modal: null,
     trigger: null,
     keyHandler: null,
 };
 
+const modalCloseTimers = new WeakMap();
+
 export function openModal(modalEl, triggerEl = null) {
     if (!modalEl) {
         return;
+    }
+
+    const pendingCloseTimer = modalCloseTimers.get(modalEl);
+    if (pendingCloseTimer) {
+        window.clearTimeout(pendingCloseTimer);
+        modalCloseTimers.delete(modalEl);
     }
 
     if (activeModalState.modal && activeModalState.modal !== modalEl) {
         closeModal(activeModalState.modal, { restoreFocus: false });
     }
 
+    modalEl.classList.remove('is-closing');
     modalEl.hidden = false;
     document.body.style.overflow = 'hidden';
+
+    if (prefersReducedMotion()) {
+        modalEl.classList.add('is-open');
+    } else {
+        modalEl.classList.remove('is-open');
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+                if (!modalEl.hidden && !modalEl.classList.contains('is-closing')) {
+                    modalEl.classList.add('is-open');
+                }
+            });
+        });
+    }
 
     const closeBtn = modalEl.querySelector('[data-modal-close]');
     if (closeBtn) {
@@ -219,6 +447,25 @@ export function openModal(modalEl, triggerEl = null) {
         if (event.key === 'Escape') {
             event.preventDefault();
             closeModal(modalEl);
+            return;
+        }
+
+        if (event.key === 'Tab') {
+            const focusable = Array.from(modalEl.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+                (el) => !el.hidden && el.offsetParent !== null
+            );
+            if (focusable.length === 0) {
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         }
     };
 
@@ -233,7 +480,12 @@ export function closeModal(modalEl, { restoreFocus = true } = {}) {
         return;
     }
 
-    modalEl.hidden = true;
+    const pendingCloseTimer = modalCloseTimers.get(modalEl);
+    if (pendingCloseTimer) {
+        window.clearTimeout(pendingCloseTimer);
+        modalCloseTimers.delete(modalEl);
+    }
+
     document.body.style.overflow = '';
 
     if (activeModalState.keyHandler) {
@@ -248,6 +500,22 @@ export function closeModal(modalEl, { restoreFocus = true } = {}) {
     if (restoreFocus && trigger && typeof trigger.focus === 'function') {
         trigger.focus();
     }
+
+    if (prefersReducedMotion()) {
+        modalEl.classList.remove('is-open', 'is-closing');
+        modalEl.hidden = true;
+        return;
+    }
+
+    modalEl.classList.remove('is-open');
+    modalEl.classList.add('is-closing');
+
+    const timerId = window.setTimeout(() => {
+        modalEl.classList.remove('is-closing');
+        modalEl.hidden = true;
+        modalCloseTimers.delete(modalEl);
+    }, 190);
+    modalCloseTimers.set(modalEl, timerId);
 }
 
 export function bindModalDismiss(modalEl) {
